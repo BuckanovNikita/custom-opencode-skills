@@ -40,9 +40,7 @@ If JSON files are added, confirm they parse (for example `node -e 'JSON.parse(re
 
 - No local checkout path, private endpoint, credential value or machine capacity in
   committed files.
-- Linear is private and this repo is public: in commits, PR text and committed files
-  cite an issue only by identifier `SIP-NN`; never paste Linear URLs, issue text or
-  comments. Put the PR link into the Linear issue.
+- This repo and its issues are public. Review formerly private Linear material before posting it. Imported issues retain `SIP-NN` for historical search; use GitHub issue numbers and URLs for new references. Put the PR link into the GitHub issue.
 - Never claim live target-model behavior from linting, discovery, parsers or
   native-agent (Claude/Codex) evaluations; say "untested" when the OpenCode runtime
   was not exercised.
@@ -53,29 +51,25 @@ If JSON files are added, confirm they parse (for example `node -e 'JSON.parse(re
 
 ## Delivery
 
-- Active issues and plans live in Linear team `SIP`, project `custom-opencode-skills`.
-  Search for an existing issue before creating one. An issue awaiting triage sits in
-  Triage with `needs-triage`; a Feature is a parent issue with sub-issues; blocking
-  uses Linear's native blocked-by relation.
-- Lifecycle states: Triage, Backlog, Todo, In Progress, In Review, Done, Canceled,
-  Duplicate. Move to In Progress when work starts, In Review when implementation and
-  selected checks are ready, Done only after the PR is merged to `main` and
-  acceptance criteria are met; work that changes no files completes on its recorded
-  acceptance outcome. An agent finding an issue In Review with a merged PR checks its
-  acceptance criteria and moves it to Done. Record the checks actually run in the issue.
+- Active issues and plans live in GitHub Issues in `BuckanovNikita/custom-opencode-skills`.
+  Search open and closed issues before creating one. An issue awaiting triage has
+  `stage: Triage`; a feature is a parent issue with native GitHub sub-issues where available, or qualified issue URLs; blocking
+  uses GitHub blocked-by links where available, or qualified issue URLs.
+- Open stages are exactly one of `stage: Triage`, `stage: Backlog`, `stage: Todo`,
+  `stage: In Progress`, and `stage: In Review`. Set `stage: In Progress` when work starts
+  and `stage: In Review` when implementation and selected checks are ready. Close as completed
+  only after the PR is merged to `main` and acceptance criteria are met; work that changes no files completes on its recorded
+  acceptance outcome. An agent finding an issue at `stage: In Review` with a merged PR checks its
+  acceptance criteria and closes it as completed. Record the checks actually run in the issue.
 - Start dependent work only when its prerequisite is implemented and verified on the
   base branch; the dependency still orders the merges. Confirm a GitHub check, branch
-  protection or Linear automation exists before relying on it.
+  protection exists before relying on it.
 - The fresh independent review happens before the PR is marked ready; the human merge
   is a separate step.
-- Labels (team `SIP`, use existing ones, never create lowercase duplicates): exactly
-  one readiness label (`needs-triage`, `needs-info`, `ready-for-agent`,
-  `ready-for-human`, `wontfix` + state Canceled) and one category label (`Bug`,
-  `Feature` for new capability, `Improvement` for existing behavior). A ready label
-  never overrides an open blocked-by relation.
+- Triage roles map to stage labels: `needs-triage` → `stage: Triage`, `needs-info` → `stage: Backlog`, `ready-for-agent` → `stage: Todo`, and `ready-for-human` → `stage: Triage` plus the `ready-for-human` label. `wontfix` closes as not planned with the `wontfix` label. Apply exactly one stage label to an open issue and one category label (`bug` or `enhancement`). A ready role never overrides an open blocker.
 - One task branch and one PR against `main` per cohesive change; the issue identifier
-  goes in the branch name and PR title; list every included `SIP-NN` in the PR
-  description. PRs deliver Linear issues; they are not a request surface.
+  goes in the branch name and PR title; list every included GitHub issue in the PR
+  description. Use `Closes #123` when the PR completes a local issue. PRs deliver GitHub issues; they are not a request surface.
 - Agents push task branches to `origin` and open PRs; humans merge. Never push
   `main` and never deliver by merging into `main` locally. The only exception is the
   separately authorized release push below.
